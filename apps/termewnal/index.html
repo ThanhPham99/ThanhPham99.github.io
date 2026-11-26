@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var m = localStorage.getItem('termewnal.mode');
+      if (m === 'light' || m === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = m;
+        document.documentElement.dataset.mode = m;
+      }
+    } catch (e) {}
+  </script>
+  <title>Termewnal | Native Rust Terminal and SSH Workspace</title>
+  <meta name="description" content="Pure-Rust native terminal emulator and multi-protocol workspace for SSH, resilient tunnels, SFTP+, Serial, Telnet, ZMODEM, and containers.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/termewnal-icon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner" data-header-inner>
+      <a class="brand" href="#top" aria-label="Termewnal home">
+        <img class="brand-mark" src="assets/termewnal-icon-256.png" width="28" height="28" alt="">
+        <span>Termewnal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button key key--compact"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu cut" data-menu>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#workspace">Workspace</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#downloads">Downloads</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle key key--icon" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <a class="nav-action key key--compact" href="#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top">
+      <canvas class="ascii-field" data-ascii-field aria-hidden="true"></canvas>
+      <div class="container stage-grid">
+        <div class="stage-copy">
+          <h1>Resilient SSH, SFTP+, and tunnels in Rust.</h1>
+          <p class="lead">GPU workspace for keepalive shells, isolated transfers, and Serial.</p>
+          <div class="stage-actions">
+            <a
+              class="key key--primary"
+              id="hero-download"
+              href="https://github.com/ThanhPham99/termewnal/releases/download/v1.0.0/termewnal_1.0.0_amd64.deb"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-hero-cta-label>Download for Linux</span>
+            </a>
+            <a class="key" href="#downloads">All packages</a>
+          </div>
+          <p class="stage-note">Version 1.0.0 for Linux and Windows</p>
+        </div>
+
+        <div class="stage-visual">
+          <figure class="stage-figure">
+            <div
+              class="product-frame"
+              data-slot="hero"
+              data-kind="product"
+              data-alt="Termewnal desktop workspace showing borderless tabs, imported SSH config hosts, and live GPU terminal output"
+            >
+              <img
+                src="assets/app-workspace.png"
+                width="960"
+                height="620"
+                alt="Termewnal desktop workspace showing Production and Hardware profiles, imported SSH config hosts, and live terminal output"
+                fetchpriority="high"
+              >
+              <div class="frame-fallback">
+                <div class="frame-fallback-row">
+                  <span>termewnal v1.0.0</span>
+                  <span>ssh-session: ops@example.com</span>
+                </div>
+                <div class="frame-fallback-lines">
+                  <div>$ termewnal --profile prod-bastion</div>
+                  <div class="frame-fallback-accent">Transport active: russh ed25519 verified</div>
+                  <div>Tunnel 127.0.0.1:5432 -&gt; db.internal:5432</div>
+                  <div>SFTP Transfer Transport ready</div>
+                </div>
+                <div class="frame-fallback-row">
+                  <span>iced_wgpu</span>
+                  <span>28 built-in schemes</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="frame-caption">Termewnal 1.0.0 running locally: sidebar profiles, SSH discovery, and live status bar.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--tinted" id="architecture">
+      <div class="container band-inner">
+        <div class="section-head">
+          <h2>Native iced_wgpu frames and russh links.</h2>
+          <p class="section-intro">Separate GPU terminal rendering from connection supervision without a browser shell.</p>
+        </div>
+
+        <div class="table-wrap cut">
+          <table class="data-table data-table--compare">
+            <caption class="visually-hidden">Architecture comparison between browser-wrapped shells and Termewnal 1.0.0</caption>
+            <thead>
+              <tr>
+                <th scope="col">Subsystem</th>
+                <th scope="col">Browser-wrapped shell</th>
+                <th scope="col" class="col-termewnal">Termewnal 1.0.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="Subsystem">Rendering</th>
+                <td data-label="Browser-wrapped shell">Chromium DOM and WebGL</td>
+                <td data-label="Termewnal 1.0.0" class="col-termewnal"><span class="mono-inline">iced_wgpu</span> and <span class="mono-inline">alacritty_terminal</span></td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Subsystem">SSH links</th>
+                <td data-label="Browser-wrapped shell">Dropped socket kills tab</td>
+                <td data-label="Termewnal 1.0.0" class="col-termewnal"><span class="mono-inline">15s</span> keepalive, <span class="mono-inline">1s..30s</span> backoff</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Subsystem">SFTP+</th>
+                <td data-label="Browser-wrapped shell">Shared mux stalls input</td>
+                <td data-label="Termewnal 1.0.0" class="col-termewnal">Isolated transport, <span class="mono-inline">.part</span> resume</td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Subsystem">Tunnels</th>
+                <td data-label="Browser-wrapped shell">Listeners tear on flap</td>
+                <td data-label="Termewnal 1.0.0" class="col-termewnal">Listeners held across <span class="mono-inline">10s</span> grace</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--spacious" id="workspace">
+      <div class="container band-inner" data-switch>
+        <div class="section-head">
+          <h2>28 palettes, Quick Connect, and SFTP+.</h2>
+          <p class="section-intro">Appearance settings, host discovery, and hardware transports share one sidebar.</p>
+        </div>
+
+        <div class="option-tray cut" role="tablist" aria-label="Termewnal views">
+          <button
+            class="option-key"
+            type="button"
+            role="tab"
+            id="tab-workspace"
+            aria-controls="panel-workspace"
+            aria-selected="true"
+            tabindex="0"
+          >Appearance and panes</button>
+          <button
+            class="option-key"
+            type="button"
+            role="tab"
+            id="tab-ssh"
+            aria-controls="panel-ssh"
+            aria-selected="false"
+            tabindex="-1"
+          >SSH and discovery</button>
+          <button
+            class="option-key"
+            type="button"
+            role="tab"
+            id="tab-protocols"
+            aria-controls="panel-protocols"
+            aria-selected="false"
+            tabindex="-1"
+          >Transfers and hardware</button>
+        </div>
+
+        <div class="switch-panels">
+          <div
+            class="showcase-panel"
+            id="panel-workspace"
+            role="tabpanel"
+            aria-labelledby="tab-workspace"
+            tabindex="0"
+          >
+            <div class="showcase-grid">
+              <figure class="stage-figure">
+                <div
+                  class="product-frame"
+                  data-slot="showcase-settings"
+                  data-kind="product"
+                  data-alt="Termewnal Settings Appearance view with 28 built-in color schemes and live terminal preview"
+                >
+                  <img
+                    src="assets/app-settings.png"
+                    width="960"
+                    height="620"
+                    alt="Termewnal Appearance settings displaying Tokyo Night live preview and 28 color schemes"
+                  >
+                  <div class="frame-fallback">
+                    <div class="frame-fallback-row"><span>Settings</span><span>Appearance</span></div>
+                    <div class="frame-fallback-lines">
+                      <div class="frame-fallback-accent">Tokyo Night selected</div>
+                      <div>~/.config/termewnal/config.toml</div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="frame-caption">Settings screen showing Tokyo Night live across 28 palettes.</figcaption>
+              </figure>
+
+              <div class="spec-ledger">
+                <p class="spec-copy">Preview palettes live and control splits from <span class="mono-inline">Ctrl+K</span>.</p>
+                <dl class="kv-rows">
+                  <div class="kv-row">
+                    <dt>Palettes</dt>
+                    <dd><span class="mono-inline num">28</span> built-in themes</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Scrollback</dt>
+                    <dd><span class="mono-inline num">10,000</span> default lines</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Launcher</dt>
+                    <dd><span class="mono-inline">Ctrl+K</span> command palette</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="showcase-panel"
+            id="panel-ssh"
+            role="tabpanel"
+            aria-labelledby="tab-ssh"
+            tabindex="0"
+          >
+            <div class="showcase-grid">
+              <figure class="stage-figure">
+                <div
+                  class="product-frame"
+                  data-slot="showcase-ssh"
+                  data-kind="product"
+                  data-alt="Termewnal SSH Quick Connect overlay with imported ~/.ssh/config hosts in sidebar"
+                >
+                  <img
+                    src="assets/app-ssh.png"
+                    width="960"
+                    height="620"
+                    alt="Termewnal SSH Quick Connect dialog above sidebar with Hardware and imported SSH config groups"
+                  >
+                  <div class="frame-fallback">
+                    <div class="frame-fallback-row"><span>Quick Connect (SSH)</span><span>Port 22</span></div>
+                    <div class="frame-fallback-lines">
+                      <div class="frame-fallback-accent">alice@10.0.0.5:2222</div>
+                      <div>TOFU ed25519 known_hosts</div>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="frame-caption">Quick Connect overlay beside read-only ~/.ssh/config groups.</figcaption>
+              </figure>
+
+              <div class="spec-ledger">
+                <p class="spec-copy">Inherit <span class="mono-inline">ProxyJump</span> chains without editing local OpenSSH config.</p>
+                <dl class="kv-rows">
+                  <div class="kv-row">
+                    <dt>Discovery</dt>
+                    <dd>Read-only <span class="mono-inline">~/.ssh/config</span></dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Host trust</dt>
+                    <dd>TOFU <span class="mono-inline">ed25519</span> keys</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Hooks</dt>
+                    <dd>Login scripts and quick commands</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="showcase-panel"
+            id="panel-protocols"
+            role="tabpanel"
+            aria-labelledby="tab-protocols"
+            tabindex="0"
+          >
+            <div class="showcase-grid">
+              <div class="protocol-surface cut">
+                <dl class="kv-rows">
+                  <div class="kv-row">
+                    <dt>SFTP+ queue</dt>
+                    <dd>Dual-pane <span class="mono-inline">.part</span> resume</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Serial port</dt>
+                    <dd><span class="mono-inline">/dev/tty*</span> and COM baud rates</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Telnet rack</dt>
+                    <dd>Legacy NVT negotiation</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Zmodem stream</dt>
+                    <dd>In-band binary transfer</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Containers</dt>
+                    <dd>Docker and Podman exec</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="spec-ledger">
+                <p class="spec-copy">File queues, serial devices, and container shells share saved profiles.</p>
+                <dl class="kv-rows">
+                  <div class="kv-row">
+                    <dt>Highlights</dt>
+                    <dd>Regex coloring rules</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Templates</dt>
+                    <dd>Saved pane layouts</dd>
+                  </div>
+                  <div class="kv-row">
+                    <dt>Broadcast</dt>
+                    <dd>Targeted pane fan-out</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--ruled" id="security">
+      <div class="container split-columns">
+        <div class="column-block">
+          <h2>Keyring or Argon2id seals every secret.</h2>
+          <p class="section-intro">Vault locks credentials behind Secret Service or DPAPI alongside atomic backups.</p>
+          <dl class="kv-rows">
+            <div class="kv-row">
+              <dt>Keyring</dt>
+              <dd>Secret Service or DPAPI</dd>
+            </div>
+            <div class="kv-row">
+              <dt>Fallback vault</dt>
+              <dd><code>argon2id</code> + <code>aes-256-gcm</code></dd>
+            </div>
+            <div class="kv-row">
+              <dt>Atomic saves</dt>
+              <dd>Write-rename, <span class="mono-inline num">3</span> <span class="mono-inline">.bak</span> files</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="column-block">
+          <h3>Import Tabby profiles.</h3>
+          <p class="section-intro">Inspired by Eugeny/tabby, Termewnal converts groups, tags, hotkeys, and SSH entries locally.</p>
+          <div class="command-chip cut">
+            <code class="command-text" id="tabby-import-path">~/.config/tabby/config.yaml</code>
+            <div class="command-actions">
+              <span class="copy-status" data-copy-status="tabby-import-path" aria-live="polite"></span>
+              <button class="key key--compact" type="button" data-copy-target="tabby-import-path">Copy path</button>
+            </div>
+          </div>
+          <p class="inline-note">Source Tabby and OpenSSH configs remain untouched.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--tinted" id="downloads">
+      <div class="container band-inner">
+        <div class="section-head">
+          <h2>Install Termewnal 1.0.0.</h2>
+          <p class="section-intro">x86_64 packages on GitHub Releases.</p>
+        </div>
+
+        <div class="table-wrap cut">
+          <table class="data-table">
+            <caption class="visually-hidden">Termewnal 1.0.0 packages for Linux and Windows</caption>
+            <thead>
+              <tr>
+                <th scope="col">Target</th>
+                <th scope="col">Package</th>
+                <th scope="col">Size</th>
+                <th scope="col" class="col-action">Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-label="Target">Linux Debian</th>
+                <td data-label="Package" class="mono-cell">termewnal_1.0.0_amd64.deb</td>
+                <td data-label="Size" class="num mono-cell">11.6 MB</td>
+                <td data-label="Download" class="col-action">
+                  <a class="key key--compact" href="https://github.com/ThanhPham99/termewnal/releases/download/v1.0.0/termewnal_1.0.0_amd64.deb">Get .deb</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Target">Linux portable</th>
+                <td data-label="Package" class="mono-cell">termewnal-1.0.0-linux-x86_64.tar.gz</td>
+                <td data-label="Size" class="num mono-cell">15.7 MB</td>
+                <td data-label="Download" class="col-action">
+                  <a class="key key--compact" href="https://github.com/ThanhPham99/termewnal/releases/download/v1.0.0/termewnal-1.0.0-linux-x86_64.tar.gz">Get .tar.gz</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Target">Windows installer</th>
+                <td data-label="Package" class="mono-cell">termewnal-1.0.0-windows-x86_64-setup.exe</td>
+                <td data-label="Size">Built on tag</td>
+                <td data-label="Download" class="col-action">
+                  <a class="key key--compact" href="https://github.com/ThanhPham99/termewnal/releases/download/v1.0.0/termewnal-1.0.0-windows-x86_64-setup.exe">Get .exe</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" data-label="Target">Windows archive</th>
+                <td data-label="Package" class="mono-cell">termewnal-1.0.0-windows-x86_64.zip</td>
+                <td data-label="Size">Built on tag</td>
+                <td data-label="Download" class="col-action">
+                  <a class="key key--compact" href="https://github.com/ThanhPham99/termewnal/releases/download/v1.0.0/termewnal-1.0.0-windows-x86_64.zip">Get .zip</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="graphite cut">
+          <div class="graphite-head">
+            <span class="graphite-label">SHA256SUMS.txt</span>
+            <div class="graphite-actions">
+              <span class="copy-status" data-copy-status="sha-manifest" aria-live="polite"></span>
+              <button class="key key--compact key--graphite" type="button" data-copy-target="sha-manifest">Copy SHA-256</button>
+            </div>
+          </div>
+          <pre class="graphite-code"><code id="sha-manifest">782ecc08b87e4ecb77b04a759bce596cde5ce269eee35356af9ba1b9221f3774  termewnal_1.0.0_amd64.deb
+abcd54a72c43679c48c0a90dff980f2b2e42241bdce1cfa49bfd33acce5b6c92  termewnal-1.0.0-linux-x86_64.tar.gz
+<span class="token"># Windows digests are appended on tag release</span></code></pre>
+        </div>
+
+        <p class="inline-note">
+          Checksums:
+          <a href="https://github.com/ThanhPham99/termewnal/releases/tag/v1.0.0" rel="noopener noreferrer">v1.0.0 SHA256SUMS.txt</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-statement">Inspired by Eugeny/tabby. Built with iced_wgpu, alacritty_terminal, and russh.</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/ThanhPham99/termewnal" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/ThanhPham99/termewnal/releases/tag/v1.0.0" rel="noopener noreferrer">Release v1.0.0</a></li>
+        <li><a href="https://github.com/ThanhPham99/termewnal/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script>
+    window.hallmarkSlots = (m) => {
+      for (const [k, v] of Object.entries(m)) {
+        const s = document.querySelector(`[data-slot="${k}"]`);
+        if (!s) continue;
+        const im = new Image();
+        im.src = typeof v === 'string' ? v : v.src;
+        im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+        s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+        s.prepend(im);
+      }
+    };
+    document.querySelectorAll('[data-slot] img').forEach((i) => {
+      if (i.complete && !i.naturalWidth) i.remove();
+      else i.addEventListener('error', () => i.remove(), { once: true });
+    });
+  </script>
+</body>
+</html>
