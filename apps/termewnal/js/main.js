@@ -1,8 +1,8 @@
 (() => {
-  const RELEASE_BASE = 'https://github.com/ThanhPham99/termewnal/releases/download/v1.0.0';
+  const RELEASE_BASE = 'https://github.com/ThanhPham99/termewnal/releases/download/v1.0.2';
   const PRIMARY_PACKAGE = {
     label: 'Download for Linux',
-    href: `${RELEASE_BASE}/termewnal_1.0.0_amd64.deb`,
+    href: `${RELEASE_BASE}/termewnal_1.0.2_amd64.deb`,
   };
 
   function applyHeroPlatform() {
