@@ -5,11 +5,11 @@ Product landing and installer distribution hub for the Termewnal pure-Rust deskt
 ## Language
 
 **Release Channel**:
-The stable distribution target (`v1.0.0`) publishing verified desktop artifacts for Linux and Windows on GitHub Releases.
+The stable distribution target (`v1.0.0`) publishing verified desktop artifacts for Linux (`x86_64`) on GitHub Releases.
 _Avoid_: Download bucket, build feed, nightly drop
 
 **Installer Package**:
-An OS-native installation artifact (`termewnal_1.0.0_amd64.deb` for Linux, `termewnal-1.0.0-windows-x86_64-setup.exe` for Windows) or portable archive (`.tar.gz`, `.zip`) built from a tagged release.
+An OS-native Linux installation artifact (`termewnal_1.0.0_amd64.deb`) or portable Linux archive (`termewnal-1.0.0-linux-x86_64.tar.gz`) built from a tagged release.
 _Avoid_: Binary blob, setup zip, raw executable
 
 **Checksum Manifest**:

@@ -1,33 +1,16 @@
 (() => {
   const RELEASE_BASE = 'https://github.com/ThanhPham99/termewnal/releases/download/v1.0.0';
-  const PACKAGES = {
-    linux: {
-      label: 'Download for Linux',
-      href: `${RELEASE_BASE}/termewnal_1.0.0_amd64.deb`,
-    },
-    windows: {
-      label: 'Download for Windows',
-      href: `${RELEASE_BASE}/termewnal-1.0.0-windows-x86_64-setup.exe`,
-    },
+  const PRIMARY_PACKAGE = {
+    label: 'Download for Linux',
+    href: `${RELEASE_BASE}/termewnal_1.0.0_amd64.deb`,
   };
-
-  function detectClientOs() {
-    const platform =
-      (navigator.userAgentData && navigator.userAgentData.platform) ||
-      navigator.platform ||
-      navigator.userAgent ||
-      '';
-    return /win/i.test(platform) ? 'windows' : 'linux';
-  }
 
   function applyHeroPlatform() {
     const heroBtn = document.getElementById('hero-download');
     const heroLabel = document.querySelector('[data-hero-cta-label]');
     if (!heroBtn || !heroLabel) return;
-    const os = detectClientOs();
-    const pkg = PACKAGES[os] || PACKAGES.linux;
-    heroBtn.href = pkg.href;
-    heroLabel.textContent = pkg.label;
+    heroBtn.href = PRIMARY_PACKAGE.href;
+    heroLabel.textContent = PRIMARY_PACKAGE.label;
   }
 
   function initThemeToggle() {
