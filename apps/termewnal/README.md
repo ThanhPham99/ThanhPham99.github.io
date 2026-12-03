@@ -1,6 +1,6 @@
 # Termewnal Landing (`apps/termewnal`)
 
-Apple-minimalist product landing page and download hub for **Termewnal 1.0.4**, a pure-Rust native terminal emulator and multi-protocol SSH/SFTP workspace inspired by [Eugeny/tabby](https://github.com/Eugeny/tabby).
+Apple-minimalist product landing page and download hub for **Termewnal 1.0.5**, a pure-Rust native terminal emulator and multi-protocol SSH/SFTP workspace inspired by [Eugeny/tabby](https://github.com/Eugeny/tabby).
 
 - Domain glossary: [GLOSSARY.md](./GLOSSARY.md)
 - Source repository: <https://github.com/ThanhPham99/termewnal>
